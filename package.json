@@ -1,0 +1,81 @@
+{
+	"name": "copy-path-with-lines",
+	"displayName": "Copy Path with Lines",
+	"description": "Copy file path with selected line numbers to clipboard",
+	"publisher": "local",
+	"version": "0.0.1",
+	"engines": {
+		"vscode": "^1.74.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"activationEvents": [],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "copy-path-with-lines.copyPath",
+				"title": "Copy Path with Lines"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "copy-path-with-lines.copyPath",
+				"key": "cmd+alt+c",
+				"when": "editorTextFocus"
+			}
+		],
+		"configuration": {
+			"title": "Copy Path with Lines",
+			"properties": {
+				"copyPathWithLines.rewrite": {
+					"type": "array",
+					"default": [],
+					"description": "Path rewrite rules",
+					"items": {
+						"type": "object",
+						"properties": {
+							"pattern": {
+								"type": "string",
+								"description": "Regular expression pattern to match"
+							},
+							"replace": {
+								"type": "string",
+								"description": "Replacement string"
+							}
+						}
+					}
+				},
+				"copyPathWithLines.compactRange": {
+					"type": "boolean",
+					"default": false,
+					"description": "Use compact range notation (#L10-20 instead of #L10-L20)"
+				}
+			}
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "pnpm run compile",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"pretest": "pnpm run compile && pnpm run lint",
+		"lint": "eslint src --ext ts",
+		"test": "node ./out/test/runTest.js",
+		"build": "tsc -p ./"
+	},
+	"devDependencies": {
+		"@types/vscode": "^1.74.0",
+		"@types/node": "16.x",
+		"@typescript-eslint/eslint-plugin": "^5.45.0",
+		"@typescript-eslint/parser": "^5.45.0",
+		"eslint": "^8.28.0",
+		"typescript": "^4.9.3"
+	},
+	"__metadata": {
+		"installedTimestamp": 1753459005244,
+		"targetPlatform": "undefined",
+		"size": 45944
+	},
+	"packageManager": "pnpm@10.14.0+sha512.ad27a79641b49c3e481a16a805baa71817a04bbe06a38d17e60e2eaee83f6a146c6a688125f5792e48dd5ba30e7da52a5cda4c3992b9ccf333f9ce223af84748"
+}

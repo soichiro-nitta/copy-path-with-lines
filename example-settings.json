@@ -1,0 +1,13 @@
+{
+  "copyPathWithLines.rewrite": [
+    {
+      "pattern": "^app/",
+      "replace": "@app/"
+    },
+    {
+      "pattern": "^src/",
+      "replace": "@/"
+    }
+  ],
+  "copyPathWithLines.compactRange": true
+}
