@@ -9,5 +9,6 @@
       "replace": "@/"
     }
   ],
-  "copyPathWithLines.compactRange": true
+  "copyPathWithLines.compactRange": true,
+  "copyPathWithLines.includeSelectedText": true
 }

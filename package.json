@@ -1,7 +1,7 @@
 {
 	"name": "copy-path-with-lines",
 	"displayName": "Copy Path with Lines",
-	"description": "Copy file path with selected line numbers to clipboard",
+	"description": "Copy file path with selected line numbers and selected text to clipboard",
 	"publisher": "local",
 	"version": "0.0.1",
 	"engines": {
@@ -51,6 +51,11 @@
 					"type": "boolean",
 					"default": false,
 					"description": "Use compact range notation (#L10-20 instead of #L10-L20)"
+				},
+				"copyPathWithLines.includeSelectedText": {
+					"type": "boolean",
+					"default": true,
+					"description": "Include the selected text below the copied path and line reference"
 				}
 			}
 		}
